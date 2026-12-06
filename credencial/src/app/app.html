@@ -1,0 +1,48 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Mi credencial</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  @if (aviso(); as a) {
+    <ion-note color="danger">{{ a }}</ion-note>
+  }
+
+  @if (almacen.credencial(); as c) {
+    <ion-card>
+      <ion-card-content style="text-align: center">
+        <ion-avatar style="width: 140px; height: 140px; margin: 0 auto 12px">
+          <img [src]="c.foto ?? 'avatar.svg'" alt="Foto del socio" />
+        </ion-avatar>
+        <h1 style="margin: 0">{{ c.nombre }}</h1>
+        <p style="text-transform: uppercase; font-weight: 700">Membresía {{ c.membresia }}</p>
+      </ion-card-content>
+    </ion-card>
+    <ion-button expand="block" fill="clear" color="danger" (click)="borrar()">Borrar credencial</ion-button>
+  } @else {
+    <div style="text-align: center; margin: 8px 0 16px">
+      <ion-avatar style="width: 120px; height: 120px; margin: 0 auto 12px">
+        <img [src]="foto() ?? 'avatar.svg'" alt="" />
+      </ion-avatar>
+      <ion-button (click)="tomarFoto()">Tomar foto</ion-button>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="guardar()">
+      <ion-list>
+        <ion-item>
+          <ion-input label="Nombre completo" labelPlacement="floating" formControlName="nombre"
+                     errorText="Escribe al menos 3 letras" />
+        </ion-item>
+        <ion-item>
+          <ion-select label="Membresía" formControlName="membresia" interface="popover">
+            <ion-select-option value="basica">Básica</ion-select-option>
+            <ion-select-option value="plus">Plus</ion-select-option>
+            <ion-select-option value="premium">Premium</ion-select-option>
+          </ion-select>
+        </ion-item>
+      </ion-list>
+      <ion-button expand="block" type="submit">Guardar credencial</ion-button>
+    </form>
+  }
+</ion-content>
